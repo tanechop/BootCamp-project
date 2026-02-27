@@ -1,0 +1,135 @@
+/* nav{
+    width: 100%;
+    background: #333;
+    color:#fff ;
+
+}
+
+.nav-img{
+    background: url('../../assets/logo.jpg') center/cover ;
+    height: 700px;
+    width: 100vw;
+}
+
+.nav-menu {
+    display: none;
+}
+
+.nav-open {
+    display: block;
+}
+
+.logo {
+    color: grey;
+    font-weight: 700;
+    font-size: 32px;
+}
+
+div {
+    margin-top: 1rem;
+}
+
+nav {
+    background-color: yellow;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+     width: 95%;
+    margin: 0 auto;
+    padding: 1rem;
+    position: inherit;
+}
+
+.nav-links {
+    position: absolute;
+} */
+
+/* ========================================= */
+/*             Navbar.css                    */
+/* ========================================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background: #0d1b2a;
+  color: white;
+  position: relative;           /* ← important for absolute positioning */
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.nav-toggler {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 2.2rem;
+  color: white;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.nav-menu {
+  display: flex;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+  
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+/* ──────────────── MOBILE ──────────────── */
+@media (max-width: 768px) {
+  .nav-toggler {
+    display: block;
+    z-index: 100;
+  }
+
+  .nav-menu {
+    position: fixed;                /* or absolute */
+    inset: 0 0 0 0;                 /* top/right/bottom/left = 0 */
+    background: #0d1b2a;
+    padding-top: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateX(100%);    /* start off-screen right */
+    transition: transform 0.35s ease;
+    z-index: 90;
+  }
+
+  .nav-menu.nav-open {
+    transform: translateX(0);
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 3rem;
+    font-size: 1.6rem;
+  }
+
+  /* Optional: fade effect too */
+  .nav-menu {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .nav-menu.nav-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
